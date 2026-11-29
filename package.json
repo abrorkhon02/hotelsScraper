@@ -1,20 +1,20 @@
 {
-  "name": "hotelsscraper",
+  "name": "hotels-scraper",
   "version": "1.0.0",
-  "description": "scraper for hotel names from different webpages that use samosoft",
-  "main": "index.js",
+  "description": "Scrapes hotel names from SamoTour-based tour operator sites with Puppeteer, then matches and deduplicates them for UAE and Georgia",
+  "main": "src/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/index.js",
+    "match:uae": "node scripts/uae_matching_script.js",
+    "match:georgia": "node scripts/georgia_matching_script.js",
+    "dedupe": "node scripts/eliminateDuplicates.js",
+    "normalize:test": "node scripts/testNormalizer.js"
   },
   "author": "asiimov",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.19.2",
-    "fs": "^0.0.1-security",
     "fuse.js": "^7.0.0",
-    "hotelsscraper": "file:",
     "puppeteer": "^22.9.0",
-    "twilio": "^5.0.4",
     "xlsx": "^0.18.5"
   }
 }

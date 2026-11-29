@@ -1,5 +1,16 @@
 const Fuse = require("fuse.js");
 const xlsx = require("xlsx");
+const path = require("path");
+const {
+  uaeTemplateHotels,
+  onlineCentrumUAEHotels,
+  kompastourUAEHotels,
+  funSunUAEHotels,
+  easyBookingUAEHotels,
+  prestigeUZUAEHotels,
+} = require("../data/datasets");
+
+const OUTPUT_FILE = path.join(__dirname, "..", "data", "UAE_MatchedHotels.xlsx");
 
 function removeDuplicatesArr(arr) {
   return [...new Set(arr)];
@@ -132,8 +143,6 @@ const datasets = [
 // Perform matching using the template hotels as the initial reference
 let results = matchHotels(uaeTemplateHotelsWithoutDuplicates, datasets);
 
-console.log("Initial matching results:", results);
-
 // Function to match unmatched hotels among remaining datasets
 function matchRemainingHotels(datasets) {
   let remainingResults = {};
@@ -164,16 +173,12 @@ results = {
   ),
 };
 
-console.log("Matching results after unmatched online centrum:", results);
-
 // Match remaining unmatched hotels across all datasets
 const remainingResults = matchRemainingHotels(datasets);
 results = {
   ...results,
   ...remainingResults,
 };
-
-console.log("Final matching results after unmatched:", results);
 
 // Function to create table data for Excel
 function createTableData(matches) {
@@ -206,7 +211,6 @@ function createTableData(matches) {
 }
 
 const tableData = createTableData(results);
-console.log("Table data prepared for Excel:", tableData);
 
 // Convert tableData to worksheet
 const worksheet = xlsx.utils.json_to_sheet(tableData);
@@ -216,6 +220,6 @@ const workbook = xlsx.utils.book_new();
 xlsx.utils.book_append_sheet(workbook, worksheet, "Matched Hotels");
 
 // Write the workbook to a file
-xlsx.writeFile(workbook, "MatchedHotels.xlsx");
+xlsx.writeFile(workbook, OUTPUT_FILE);
 
-console.log("Excel file created: MatchedHotels.xlsx");
+console.log(`Excel file created: ${OUTPUT_FILE}`);

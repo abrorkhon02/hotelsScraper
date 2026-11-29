@@ -1,13 +1,9 @@
 const fs = require("fs");
-const vm = require("vm");
+const path = require("path");
 
-// Read the contents of the file
-const data = fs.readFileSync("./datasets.js", "utf8");
+const OUTPUT_FILE = path.join(__dirname, "..", "data", "updated_datasets.js");
 
-// Create a sandbox and run the script in that context
-const sandbox = {};
-vm.createContext(sandbox);
-vm.runInContext(data, sandbox);
+const sandbox = { ...require("../data/datasets") };
 
 // Function to remove duplicates from arrays within an object
 function removeDuplicatesFromObject(obj) {
@@ -24,10 +20,8 @@ function removeDuplicatesFromArray(arr) {
   return Array.from(new Set(arr));
 }
 
-// Ensure the variables are defined
-
-// Remove duplicates in georgiaTemplateHotels
-removeDuplicatesFromObject(sandbox.georgiaTemplateHotels);
+// Remove duplicates in georgianTemplateHotels
+removeDuplicatesFromObject(sandbox.georgianTemplateHotels);
 // Remove duplicates in uaeTemplateHotels
 sandbox.uaeTemplateHotels = removeDuplicatesFromArray(
   sandbox.uaeTemplateHotels
@@ -41,8 +35,8 @@ sandbox.onlineCentrumUAEHotels = removeDuplicatesFromArray(
 
 // Convert the object back to a string
 const updatedData = `
-const georgiaTemplateHotels = ${JSON.stringify(
-  sandbox.georgiaTemplateHotels,
+const georgianTemplateHotels = ${JSON.stringify(
+  sandbox.georgianTemplateHotels,
   null,
   2
 )};
@@ -60,6 +54,6 @@ const onlineCentrumUAEHotels = ${JSON.stringify(
 `;
 
 // Write the updated data back to the file
-fs.writeFileSync("./updated_datasets.js", updatedData, "utf8");
+fs.writeFileSync(OUTPUT_FILE, updatedData, "utf8");
 
-console.log("Duplicates removed and file updated.");
+console.log(`Duplicates removed and file updated: ${OUTPUT_FILE}`);
