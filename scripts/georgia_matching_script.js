@@ -1,5 +1,21 @@
 const Fuse = require("fuse.js");
 const xlsx = require("xlsx");
+const path = require("path");
+const {
+  georgianTemplateHotels,
+  onlineCentrumGeorgianHotels,
+  kompastourGeorgianHotels,
+  funSunGeorgianHotels,
+  easyBookingGeorgianHotels,
+  prestigeUZGeorgianHotels,
+} = require("../data/datasets");
+
+const OUTPUT_FILE = path.join(
+  __dirname,
+  "..",
+  "data",
+  "GEORGIA_MatchedHotels.xlsx"
+);
 
 function removeDuplicatesArr(arr) {
   return [...new Set(arr)];
@@ -272,8 +288,6 @@ const finalResults = processGeorgianDatasets(
   prestigeUZGeorgianHotels
 );
 
-console.log("Final matching results:", finalResults);
-
 // Convert finalResults to worksheet
 const worksheet = xlsx.utils.json_to_sheet(finalResults);
 
@@ -282,6 +296,6 @@ const workbook = xlsx.utils.book_new();
 xlsx.utils.book_append_sheet(workbook, worksheet, "Matched Hotels");
 
 // Write the workbook to a file
-xlsx.writeFile(workbook, "GEORGIA_MatchedHotels.xlsx");
+xlsx.writeFile(workbook, OUTPUT_FILE);
 
-console.log("Excel file created: GEORGIA_MatchedHotels.xlsx");
+console.log(`Excel file created: ${OUTPUT_FILE}`);

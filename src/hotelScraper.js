@@ -1,5 +1,8 @@
 const puppeteer = require("puppeteer");
 const fs = require("fs");
+const path = require("path");
+
+const OUTPUT_FILE = path.join(__dirname, "..", "data", "hotel_data.json");
 
 const webpages = [
   { name: "Centrum", url: "https://online-centrum-holidays.com/search_tour" },
@@ -71,8 +74,8 @@ class HotelScraper {
 
     // Save the collected data to a JSON file
     const jsonData = JSON.stringify(allData, null, 2);
-    fs.writeFileSync("hotel_data.json", jsonData);
-    console.log("Hotel data saved to hotel_data.json");
+    fs.writeFileSync(OUTPUT_FILE, jsonData);
+    console.log(`Hotel data saved to ${OUTPUT_FILE}`);
   }
 
   async selectCountry(page, country) {
